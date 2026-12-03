@@ -7,6 +7,8 @@ import joblib
 import mlflow
 import mlflow.sklearn
 
+mlflow.set_tracking_uri("http://localhost:5000")
+
 # Cargar el conjunto de datos
 iris = datasets.load_iris()
 X = iris.data
@@ -20,7 +22,7 @@ with mlflow.start_run():
     )
 
     # Inicializar y entrenar el modelo
-    model = RandomForestClassifier(n_estimators=100, random_state=42)
+    model = RandomForestClassifier(n_estimators=200, random_state=42)
     model.fit(X_train, y_train)
 
     # Realizar predicciones y calcular la precisión
@@ -38,7 +40,7 @@ with mlflow.start_run():
     )
 
     # Registrar parámetros y métricas
-    mlflow.log_param("n_estimators", 100)
+    mlflow.log_param("n_estimators", 200)
     mlflow.log_metric("accuracy", accuracy)
 
     print(f"Modelo entrenado y precisión: {accuracy:.4f}")
