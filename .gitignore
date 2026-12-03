@@ -4,3 +4,4 @@ __pycache__/
 mlruns/
 mlartifacts/
 mlflow.db
+/confusion_matrix.png
