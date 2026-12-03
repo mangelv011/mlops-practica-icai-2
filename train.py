@@ -7,7 +7,8 @@ import joblib
 import mlflow
 import mlflow.sklearn
 
-mlflow.set_tracking_uri("http://localhost:5000")
+import dagshub
+dagshub.init(repo_owner='mangelv011', repo_name='mlops-practica-icai-2', mlflow=True)
 
 # Cargar el conjunto de datos
 iris = datasets.load_iris()
